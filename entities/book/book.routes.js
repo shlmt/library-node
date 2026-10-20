@@ -20,6 +20,16 @@ router.get("/:isbn", async (req, res) => {
   res.json(book);
 });
 
+router.get("/:isbn/stock", async (req, res) => {
+  const stock = await bookRepository.isInStock(req.params.isbn);
+
+  if (!stock) {
+    return res.status(404).json({ message: "Title not found" });
+  }
+
+  res.json(stock);
+});
+
 router.post("/", async (req, res) => {
   if (!req.body?.isbn) {
     return res.status(400).json({ message: "ISBN is required" });

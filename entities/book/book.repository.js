@@ -74,6 +74,20 @@ export const bookRepository = {
     return book ? (await withCopies([book]))[0] : null;
   },
 
+  async isInStock(isbn) {
+    const book = await Book.findOne({ isbn }).select("_id isbn").lean();
+    if (!book) {
+      return null;
+    }
+
+    const availableCopies = await BookCopy.countDocuments({
+      book: book._id,
+      status: "available",
+    });
+
+    return { isbn: book.isbn, inStock: availableCopies > 0, availableCopies };
+  },
+
   async delete(isbn) {
     const book = await Book.findOne({ isbn });
     if (!book) {

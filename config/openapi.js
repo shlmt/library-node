@@ -123,6 +123,22 @@ export const openApiSpec = {
         },
       ],
     }),
+    "/api/books/{isbn}/stock": {
+      parameters: [{ name: "isbn", in: "path", required: true, schema: { type: "string" } }],
+      get: {
+        tags: ["Books"],
+        summary: "Check whether a book is in stock (has at least one available copy)",
+        responses: {
+          200: {
+            description: "Stock status",
+            content: {
+              "application/json": { schema: { $ref: "#/components/schemas/BookStockResponse" } },
+            },
+          },
+          404: { description: "Not found" },
+        },
+      },
+    },
     ...crudPaths({
       path: "/api/members",
       id: "id",
@@ -178,6 +194,15 @@ export const openApiSpec = {
               },
             },
           },
+        },
+      },
+      BookStockResponse: {
+        type: "object",
+        required: ["isbn", "inStock", "availableCopies"],
+        properties: {
+          isbn: { type: "string", example: "978-0132350884" },
+          inStock: { type: "boolean", description: "True when availableCopies > 0" },
+          availableCopies: { type: "integer", minimum: 0 },
         },
       },
       MemberInput: {
