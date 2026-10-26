@@ -83,7 +83,8 @@ export const bookCopyRepository = {
     if (data.status !== undefined) {
       const allowedTransitions = {
         new: ["available", "underRepair", "lost", "outOfStock"],
-        available: ["underRepair", "lost", "outOfStock"],
+        available: ["loaned", "underRepair", "lost", "outOfStock"],
+        loaned: ["available", "lost"],
         underRepair: ["available", "lost", "outOfStock"],
         lost: ["available", "outOfStock"],
         outOfStock: [],

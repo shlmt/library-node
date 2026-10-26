@@ -1,5 +1,6 @@
 import express from "express";
 import { bookRepository } from "./book.repository.js";
+import { loanRepository } from "../loan/loan.repository.js";
 
 const router = express.Router();
 
@@ -30,9 +31,19 @@ router.get("/:isbn/stock", async (req, res) => {
   res.json(stock);
 });
 
+router.get("/:isbn/loans", async (req, res) => {
+  const book = await bookRepository.findByIsbn(req.params.isbn, { includeCopies: false });
+
+  if (!book) {
+    return res.status(404).json({ message: "Title not found" });
+  }
+
+  res.json(await loanRepository.findByBook(book.isbn));
+});
+
 router.post("/", async (req, res) => {
   if (!req.body?.isbn) {
-    return res.status(400).json({ message: "ISBN is required" });
+    return res.status(400).json({ message: "isbn is required" });
   }
 
   const book = await bookRepository.create(req.body);

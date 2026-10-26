@@ -1,5 +1,6 @@
 import express from "express";
 import { memberRepository } from "./member.repository.js";
+import { loanRepository } from "../loan/loan.repository.js";
 
 const router = express.Router();
 
@@ -18,6 +19,15 @@ router.get("/:id", async (req, res) => {
   }
 
   res.json(member);
+});
+
+// GET /api/members/:id/loans?status=active|all
+router.get("/:id/loans", async (req, res) => {
+  if (!(await memberRepository.findById(req.params.id))) {
+    return res.status(404).json({ message: "Member not found" });
+  }
+
+  res.json(await loanRepository.findByMember(req.params.id, req.query.status));
 });
 
 // POST /api/members

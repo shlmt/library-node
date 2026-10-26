@@ -15,7 +15,7 @@ const bookCopySchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ["new", "available", "underRepair", "lost", "outOfStock"],
+      enum: ["new", "available", "loaned", "underRepair", "lost", "outOfStock"],
       default: "new",
     },
   },

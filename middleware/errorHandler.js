@@ -1,6 +1,10 @@
 export const errorHandler = (err, req, res, next) => {
   console.error(err);
 
+  if (err.status) {
+    return res.status(err.status).json({ message: err.message });
+  }
+
   if (err.code === 11000) {
     return res.status(409).json({
       message: "A record with this unique value already exists",

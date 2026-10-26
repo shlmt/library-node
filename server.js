@@ -10,6 +10,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import memberRoutes from "./entities/member/member.routes.js";
 import bookRoutes from "./entities/book/book.routes.js";
 import bookCopyRoutes from "./entities/bookCopy/bookCopy.routes.js";
+import loanRoutes from "./entities/loan/loan.routes.js";
 
 const PORT = process.env.PORT || 3000;
 
@@ -22,6 +23,7 @@ app.use(express.json());
 app.use("/api/members", memberRoutes);
 app.use("/api/books", bookRoutes);
 app.use("/api/book-copies", bookCopyRoutes);
+app.use("/api", loanRoutes);
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
 app.use(errorHandler);

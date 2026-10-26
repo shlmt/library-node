@@ -89,6 +89,11 @@ const crudPaths = ({
   },
 });
 
+const jsonContent = (schema, isArray = false) => {
+  const ref = { $ref: `#/components/schemas/${schema}` };
+  return { "application/json": { schema: isArray ? { type: "array", items: ref } : ref } };
+};
+
 export const openApiSpec = {
   openapi: "3.0.3",
   info: {
@@ -101,6 +106,7 @@ export const openApiSpec = {
     { name: "Books" },
     { name: "Members" },
     { name: "Book copies" },
+    { name: "Loans" },
   ],
   paths: {
     ...crudPaths({
@@ -155,6 +161,60 @@ export const openApiSpec = {
       createSchema: "BookCopyInput",
       updateSchema: "BookCopyInput",
     }),
+    "/api/loans": {
+      post: {
+        tags: ["Loans"],
+        summary: "Borrow a book copy",
+        requestBody: {
+          required: true,
+          content: { "application/json": { schema: { $ref: "#/components/schemas/BorrowInput" } } },
+        },
+        responses: {
+          201: { description: "Created", content: jsonContent("Loan") },
+          400: { description: "Invalid request or inactive member" },
+          404: { description: "Member or copy not found" },
+          409: { description: "Copy unavailable or member loan limit reached" },
+        },
+      },
+    },
+    "/api/book-copies/{barcode}/return": {
+      parameters: [{ name: "barcode", in: "path", required: true, schema: { type: "string" } }],
+      post: {
+        tags: ["Loans"],
+        summary: "Return a book copy",
+        responses: {
+          200: { description: "Returned", content: jsonContent("ReturnResponse") },
+          404: { description: "No active loan for this copy" },
+        },
+      },
+    },
+    "/api/members/{id}/loans": {
+      parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+      get: {
+        tags: ["Loans"],
+        summary: "List loans of a member",
+        parameters: [
+          { name: "status", in: "query", schema: { type: "string", enum: ["active", "all"], default: "all" } },
+        ],
+        responses: { 200: { description: "Loans", content: jsonContent("Loan", true) }, 404: { description: "Not found" } },
+      },
+    },
+    "/api/books/{isbn}/loans": {
+      parameters: [{ name: "isbn", in: "path", required: true, schema: { type: "string" } }],
+      get: {
+        tags: ["Loans"],
+        summary: "Loan history of a book",
+        responses: { 200: { description: "Loans", content: jsonContent("Loan", true) }, 404: { description: "Not found" } },
+      },
+    },
+    "/api/book-copies/{barcode}/loans": {
+      parameters: [{ name: "barcode", in: "path", required: true, schema: { type: "string" } }],
+      get: {
+        tags: ["Loans"],
+        summary: "Loan history of a book copy",
+        responses: { 200: { description: "Loans", content: jsonContent("Loan", true) }, 404: { description: "Not found" } },
+      },
+    },
   },
   components: {
     schemas: {
@@ -189,7 +249,7 @@ export const openApiSpec = {
                 _id: { type: "string", description: "Barcode of the copy" },
                 status: {
                   type: "string",
-                  enum: ["new", "available", "underRepair", "lost", "outOfStock"],
+                  enum: ["new", "available", "loaned", "underRepair", "lost", "outOfStock"],
                 },
               },
             },
@@ -223,6 +283,37 @@ export const openApiSpec = {
           note: { type: "string" },
         },
       },
+      BorrowInput: {
+        type: "object",
+        required: ["memberId", "barcode"],
+        properties: {
+          memberId: { type: "string" },
+          barcode: { type: "string" },
+          overrideLimit: { type: "boolean", default: false },
+        },
+      },
+      Loan: {
+        type: "object",
+        properties: {
+          _id: { type: "string" },
+          member: { type: "string" },
+          bookCopy: { type: "string", description: "Barcode" },
+          book: { type: "string", description: "isbn" },
+          bookCategory: { type: "string" },
+          loanDate: { type: "string", format: "date-time" },
+          dueDate: { type: "string", format: "date-time" },
+          returnedAt: { type: "string", format: "date-time", nullable: true, description: "null while active" },
+        },
+      },
+      ReturnResponse: {
+        type: "object",
+        properties: {
+          memberId: { type: "string" },
+          memberName: { type: "string" },
+          fine: { type: "number" },
+          loan: { $ref: "#/components/schemas/Loan" },
+        },
+      },
       BookCopyInput: {
         type: "object",
         required: ["book"],
@@ -230,7 +321,7 @@ export const openApiSpec = {
           book: { type: "string", description: "ObjectId of the book" },
           status: {
             type: "string",
-            enum: ["new", "available", "underRepair", "lost", "outOfStock"],
+            enum: ["new", "available", "loaned", "underRepair", "lost", "outOfStock"],
             default: "new",
           },
         },

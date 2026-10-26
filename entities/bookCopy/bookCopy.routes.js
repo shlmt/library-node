@@ -1,6 +1,7 @@
 import express from "express";
 import { bookCopyRepository } from "./bookCopy.repository.js";
 import { bookRepository } from "../book/book.repository.js";
+import { loanRepository } from "../loan/loan.repository.js";
 
 const router = express.Router();
 
@@ -17,6 +18,14 @@ router.get("/:barcode", async (req, res) => {
   }
 
   res.json(bookCopy);
+});
+
+router.get("/:barcode/loans", async (req, res) => {
+  if (!(await bookCopyRepository.findById(req.params.barcode))) {
+    return res.status(404).json({ message: "Book copy not found" });
+  }
+
+  res.json(await loanRepository.findByCopy(req.params.barcode));
 });
 
 router.post("/", async (req, res) => {
