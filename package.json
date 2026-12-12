@@ -7,7 +7,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "concurrently --kill-others --names server,client \"node --watch server.js\" \"npm --prefix client run dev -- --open\"",
+    "postinstall": "npm --prefix client install"
   },
   "author": "",
   "license": "ISC",
@@ -19,5 +20,8 @@
     "express-session": "^1.19.0",
     "mongoose": "^9.9.4",
     "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
