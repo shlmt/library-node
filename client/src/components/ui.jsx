@@ -1,5 +1,6 @@
 import { categoryOf } from "../lib/catalog.js";
 import { formatDate } from "../lib/dates.js";
+import { Button } from "primereact/button";
 
 export function Sticker({ category }) {
   const { digit, color } = categoryOf(category);
@@ -25,8 +26,8 @@ export function Field({ label, children }) {
 
 export function ConfirmButton({ question, onConfirm, children, ...props }) {
   return (
-    <button type="button" className="danger" onClick={() => window.confirm(question) && onConfirm()} {...props}>
+    <Button type="button" className="danger" onClick={() => window.confirm(question) && onConfirm()} {...props}>
       {children}
-    </button>
+    </Button>
   );
 }

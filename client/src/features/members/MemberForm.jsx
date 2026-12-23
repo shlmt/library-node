@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { Button } from "primereact/button";
+import { InputText } from "primereact/inputtext";
+import { Textarea } from "primereact/textarea";
 import { Field } from "../../components/ui.jsx";
 
 export function MemberForm({ member, busy, submitLabel, onSubmit }) {
@@ -21,16 +24,16 @@ export function MemberForm({ member, busy, submitLabel, onSubmit }) {
 
   return (
     <form className="form" onSubmit={submit}>
-      <Field label="שם"><input dir="auto" required {...bind("name")} /></Field>
-      <Field label="מספר מנוי"><input dir="ltr" required {...bind("membershipNumber")} /></Field>
-      <Field label="סוג מנוי"><input dir="auto" required {...bind("typeName")} /></Field>
-      <Field label="מספר ספרים מרבי"><input type="number" min="0" required {...bind("maxBooks")} /></Field>
-      <Field label="הערה"><textarea dir="auto" rows="2" {...bind("note")} /></Field>
+      <Field label="שם"><InputText dir="auto" required {...bind("name")} /></Field>
+      <Field label="מספר מנוי"><InputText dir="ltr" required {...bind("membershipNumber")} /></Field>
+      <Field label="סוג מנוי"><InputText dir="auto" required {...bind("typeName")} /></Field>
+      <Field label="מספר ספרים מרבי"><InputText type="number" min="0" required {...bind("maxBooks")} /></Field>
+      <Field label="הערה"><Textarea dir="auto" rows="2" {...bind("note")} /></Field>
       <label className="check">
         <input type="checkbox" checked={values.isActive} onChange={(e) => set("isActive", e.target.checked)} />
         מנוי פעיל
       </label>
-      <button className="primary" disabled={busy}>{submitLabel}</button>
+      <Button type="submit" className="primary" disabled={busy}>{submitLabel}</Button>
     </form>
   );
 }

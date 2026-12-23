@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "primereact/button";
 import { api } from "../../lib/api.js";
 import { CATEGORIES, matches } from "../../lib/catalog.js";
 import { Index } from "../../components/Index.jsx";
@@ -57,7 +58,7 @@ export function BooksPage({ library, selected, go }) {
       />
 
       <section className="leaf details">
-        {selected && <button className="quiet back" onClick={() => go("books")}>חזרה לרשימה</button>}
+        {selected && <Button className="quiet back" onClick={() => go("books")}>חזרה לרשימה</Button>}
         {selected === NEW && (
           <>
             <h2>ספר חדש</h2>

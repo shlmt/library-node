@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { InputText } from "primereact/inputtext";
 
 /** Free-text reader field with suggestions; shows who was recognized. */
 export function MemberInput({ members, value, onChange, hint, label }) {
@@ -6,7 +7,7 @@ export function MemberInput({ members, value, onChange, hint, label }) {
 
   return (
     <span className="member-input">
-      <input
+      <InputText
         dir="auto"
         required
         autoComplete="off"
