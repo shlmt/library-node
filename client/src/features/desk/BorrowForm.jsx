@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Button } from "primereact/button";
+import { InputText } from "primereact/inputtext";
 import { borrowCopy } from "../../lib/borrow.js";
 import { matchMember } from "../../lib/matchMember.js";
 import { Field } from "../../components/ui.jsx";
@@ -25,10 +27,10 @@ export function BorrowForm({ library }) {
         <MemberInput members={library.members} value={memberText} onChange={setMemberText} hint={hint} />
       </Field>
       <Field label="ברקוד העותק">
-        <input dir="ltr" required list="available-copies" value={barcode} onChange={(e) => setBarcode(e.target.value)} />
+        <InputText dir="ltr" required list="available-copies" value={barcode} onChange={(e) => setBarcode(e.target.value)} />
       </Field>
       <CopyOptions id="available-copies" books={library.books} status="available" />
-      <button className="primary" disabled={!member || library.busy}>השאלה</button>
+      <Button type="submit" className="primary" disabled={!member || library.busy}>השאלה</Button>
     </form>
   );
 }

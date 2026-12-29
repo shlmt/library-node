@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "primereact/button";
 import { api } from "../../lib/api.js";
 import { borrowCopy } from "../../lib/borrow.js";
 import { NEXT_STATUSES, STATUS_LABELS } from "../../lib/catalog.js";
@@ -37,17 +38,17 @@ export function CopyRow({ copy, loan, memberName, onReturn, library, go }) {
       {loan ? (
         <div className="copy-action">
           <span>
-            אצל <button className="link" onClick={() => go("members", loan.member)}>{memberName(loan.member)}</button> עד
+            אצל <Button className="link" onClick={() => go("members", loan.member)}>{memberName(loan.member)}</Button> עד
           </span>
           <Stamp date={loan.dueDate} late={isLate(loan)} />
-          <button className="primary" disabled={library.busy} onClick={() => onReturn(copy._id)}>החזרה</button>
+          <Button className="primary" disabled={library.busy} onClick={() => onReturn(copy._id)}>החזרה</Button>
         </div>
       ) : (
         <div className="copy-action">
           {copy.status === "available" && (
             <>
               <MemberInput members={library.members} value={memberText} onChange={setMemberText} hint={hint} label={`קורא להשאלת עותק ${copy._id}`} />
-              <button className="primary" disabled={!member || library.busy} onClick={lend}>השאלה</button>
+              <Button className="primary" disabled={!member || library.busy} onClick={lend}>השאלה</Button>
             </>
           )}
           <ConfirmButton question={`למחוק את עותק ${copy._id}?`} disabled={library.busy} onConfirm={remove}>

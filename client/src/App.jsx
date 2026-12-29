@@ -1,13 +1,14 @@
 import { useState } from "react";
+import { Button } from "primereact/button";
 import { useLibrary } from "./lib/useLibrary.js";
 import { BooksPage } from "./features/books/BooksPage.jsx";
 import { MembersPage } from "./features/members/MembersPage.jsx";
 import { DeskPage } from "./features/desk/DeskPage.jsx";
 
 const TABS = [
-  { id: "desk", label: "דלפק", Page: DeskPage },
-  { id: "books", label: "ספרים", Page: BooksPage },
-  { id: "members", label: "קוראים", Page: MembersPage },
+  { id: "desk", label: "דלפק", icon: "pi-arrow-right-arrow-left", Page: DeskPage },
+  { id: "books", label: "ספרים", icon: "pi-book", Page: BooksPage },
+  { id: "members", label: "קוראים", icon: "pi-users", Page: MembersPage },
 ];
 
 export function App() {
@@ -25,17 +26,17 @@ export function App() {
   return (
     <div className="shell">
       <header className="masthead">
-        <h1>הספרייה</h1>
+        <div className="brand"><span className="brand-mark"><i className="pi pi-book" aria-hidden="true" /></span><div><h1>הספרייה</h1><span>ניהול ספרייה</span></div></div>
         <nav aria-label="ניווט ראשי">
           {TABS.map((tab) => (
-            <button
+            <Button
               key={tab.id}
               className="divider-tab"
               aria-current={tab.id === view.tab ? "page" : undefined}
               onClick={() => openTab(tab.id)}
             >
-              {tab.label}
-            </button>
+              <i className={`pi ${tab.icon}`} aria-hidden="true" /> {tab.label}
+            </Button>
           ))}
         </nav>
       </header>
@@ -52,7 +53,7 @@ export function App() {
         {library.notice && (
           <p className={`notice ${library.notice.kind}`}>
             <span dir="auto">{library.notice.text}</span>
-            <button className="quiet" onClick={library.clearNotice}>סגירה</button>
+            <Button className="quiet" onClick={library.clearNotice}>סגירה</Button>
           </p>
         )}
       </div>

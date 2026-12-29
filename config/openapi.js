@@ -267,10 +267,10 @@ export const openApiSpec = {
       },
       MemberInput: {
         type: "object",
-        required: ["name", "membershipNumber"],
+        required: ["name"],
         properties: {
           name: { type: "string" },
-          membershipNumber: { type: "string" },
+          membershipNumber: { type: "string", readOnly: true },
           membershipType: {
             type: "object",
             required: ["name", "maxBooks"],

@@ -24,8 +24,7 @@ export function LoanList({ loans, describe, action, emptyText }) {
               {isLate(loan) && <Fine loan={loan} />}
             </td>
             <td><Stamp date={loan.dueDate} late={!loan.returnedAt && isLate(loan)} /></td>
-            <td>{loan.returnedAt ? <Stamp date={loan.returnedAt} /> : "עדיין לא"}</td>
-            {action && <td>{action(loan)}</td>}
+            <td>{loan.returnedAt ? <Stamp date={loan.returnedAt} /> : action ? action(loan) : null}</td>
           </tr>
         ))}
       </tbody>

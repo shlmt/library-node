@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "primereact/button";
 import { api } from "../../lib/api.js";
 import { useLoans } from "../../lib/useLoans.js";
 import { ConfirmButton, Sticker } from "../../components/ui.jsx";
@@ -34,7 +35,7 @@ export function BookDetails({ book, library, go }) {
       </div>
 
       <div className="actions">
-        <button onClick={() => setEditing(!editing)}>{editing ? "ביטול העריכה" : "עריכת פרטים"}</button>
+        <Button onClick={() => setEditing(!editing)}>{editing ? "ביטול העריכה" : "עריכת פרטים"}</Button>
         <ConfirmButton
           question={`למחוק את "${book.title}"?`}
           onConfirm={remove}
@@ -48,9 +49,9 @@ export function BookDetails({ book, library, go }) {
 
       <div className="leaf-head">
         <h3>עותקים</h3>
-        <button disabled={library.busy} onClick={() => library.run(() => api.createCopy(book._id), "נוסף עותק חדש")}>
+        <Button disabled={library.busy} onClick={() => library.run(() => api.createCopy(book._id), "נוסף עותק חדש")}>
           הוספת עותק
-        </button>
+        </Button>
       </div>
       {result && <ReturnSlip result={result} />}
       {book.copies.length === 0 && <p className="empty">עדיין אין עותקים. הוסיפו עותק כדי שאפשר יהיה להשאיל.</p>}
@@ -77,7 +78,7 @@ export function BookDetails({ book, library, go }) {
             emptyText="הספר עוד לא הושאל."
             describe={(loan) => (
               <span>
-                <button className="link" onClick={() => go("members", loan.member)}>{memberName(loan.member)}</button>
+                <Button className="link" onClick={() => go("members", loan.member)}>{memberName(loan.member)}</Button>
                 , עותק <bdi dir="ltr">{loan.bookCopy}</bdi>
               </span>
             )}

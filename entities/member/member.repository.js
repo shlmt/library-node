@@ -9,8 +9,21 @@ export const memberRepository = {
     return Member.findById(id);
   },
 
-  create(data) {
-    return Member.create(data);
+  async create(data) {
+    const members = await Member.find();
+    let nextNumber = members.reduce((maxNumber, member) => {
+      const number = Number(member.membershipNumber);
+      return Number.isSafeInteger(number) ? Math.max(maxNumber, number) : maxNumber;
+    }, 10000) + 1;
+
+    while (true) {
+      try {
+        return await Member.create({ ...data, membershipNumber: String(nextNumber) });
+      } catch (error) {
+        if (error.code !== 11000) throw error;
+        nextNumber += 1;
+      }
+    }
   },
 
   update(id, data) {

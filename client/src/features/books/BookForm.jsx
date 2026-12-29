@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Button } from "primereact/button";
+import { InputText } from "primereact/inputtext";
 import { CATEGORIES } from "../../lib/catalog.js";
 import { Field } from "../../components/ui.jsx";
 
@@ -28,16 +30,16 @@ export function BookForm({ book, busy, submitLabel, onSubmit }) {
   return (
     <form className="form" onSubmit={submit}>
       {TEXT_FIELDS.map(([name, label]) => (
-        <Field key={name} label={label}><input dir="auto" {...bind(name)} /></Field>
+        <Field key={name} label={label}><InputText dir="auto" {...bind(name)} /></Field>
       ))}
-      <Field label="מסת״ב (ISBN)"><input dir="ltr" {...bind("isbn")} disabled={Boolean(book)} /></Field>
+      <Field label="מסת״ב (ISBN)"><InputText dir="ltr" {...bind("isbn")} disabled={Boolean(book)} /></Field>
       <Field label="קטגוריה">
         <select {...bind("category")}>
           {!known && <option>{values.category}</option>}
           {CATEGORIES.map(({ name }) => <option key={name}>{name}</option>)}
         </select>
       </Field>
-      <button className="primary" disabled={busy}>{submitLabel}</button>
+      <Button type="submit" className="primary" disabled={busy}>{submitLabel}</Button>
     </form>
   );
 }

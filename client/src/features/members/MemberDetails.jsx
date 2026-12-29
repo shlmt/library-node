@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "primereact/button";
 import { api } from "../../lib/api.js";
 import { useLoans } from "../../lib/useLoans.js";
 import { ConfirmButton } from "../../components/ui.jsx";
@@ -24,9 +25,9 @@ export function MemberDetails({ member, library, go }) {
 
   const describe = (loan) => (
     <span>
-      <button className="link" onClick={() => go("books", loan.book)}>
+      <Button className="link" onClick={() => go("books", loan.book)}>
         {library.books.find((book) => book.isbn === loan.book)?.title ?? loan.book}
-      </button>
+      </Button>
       , עותק <bdi dir="ltr">{loan.bookCopy}</bdi>
     </span>
   );
@@ -40,7 +41,7 @@ export function MemberDetails({ member, library, go }) {
       {member.note && <p className="note" dir="auto">{member.note}</p>}
 
       <div className="actions">
-        <button onClick={() => setEditing(!editing)}>{editing ? "ביטול העריכה" : "עריכת פרטים"}</button>
+        <Button onClick={() => setEditing(!editing)}>{editing ? "ביטול העריכה" : "עריכת פרטים"}</Button>
         <ConfirmButton
           question={`למחוק את הרישום של ${member.name}?`}
           onConfirm={remove}
@@ -61,7 +62,7 @@ export function MemberDetails({ member, library, go }) {
             loans={active}
             describe={describe}
             emptyText="אין ספרים בהשאלה."
-            action={(loan) => <button className="primary" disabled={library.busy} onClick={() => giveBack(loan.bookCopy)}>החזרה</button>}
+            action={(loan) => <Button className="primary" disabled={library.busy} onClick={() => giveBack(loan.bookCopy)}>החזרה</Button>}
           />
           <h3>השאלות קודמות</h3>
           <LoanList loans={past} describe={describe} emptyText="עדיין אין השאלות קודמות." />

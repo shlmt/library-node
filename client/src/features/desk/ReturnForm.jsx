@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Button } from "primereact/button";
+import { InputText } from "primereact/inputtext";
 import { Field } from "../../components/ui.jsx";
 import { useReturn } from "../loans/useReturn.js";
 import { ReturnSlip } from "../loans/ReturnSlip.jsx";
@@ -17,10 +19,10 @@ export function ReturnForm({ library }) {
     <>
       <form className="form" onSubmit={submit}>
         <Field label="ברקוד העותק">
-          <input dir="ltr" required list="loaned-copies" value={barcode} onChange={(e) => setBarcode(e.target.value)} />
+          <InputText dir="ltr" required list="loaned-copies" value={barcode} onChange={(e) => setBarcode(e.target.value)} />
         </Field>
         <CopyOptions id="loaned-copies" books={library.books} status="loaned" />
-        <button className="primary" disabled={library.busy}>החזרה</button>
+        <Button type="submit" className="primary" disabled={library.busy}>החזרה</Button>
       </form>
       {result && <ReturnSlip result={result} />}
     </>
