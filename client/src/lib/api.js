@@ -22,6 +22,10 @@ const request = async (path, { method = "GET", body } = {}) => {
 const id = encodeURIComponent;
 
 export const api = {
+  me: () => request("/auth/me"),
+  login: (credentials) => request("/auth/login", { method: "POST", body: credentials }),
+  logout: () => request("/auth/logout", { method: "POST" }),
+
   books: () => request("/books"),
   createBook: (book) => request("/books", { method: "POST", body: book }),
   updateBook: (isbn, book) => request(`/books/${id(isbn)}`, { method: "PUT", body: book }),

@@ -103,12 +103,44 @@ export const openApiSpec = {
   },
   servers: [{ url: "/" }],
   tags: [
+    { name: "Auth" },
     { name: "Books" },
     { name: "Members" },
     { name: "Book copies" },
     { name: "Loans" },
   ],
   paths: {
+    "/api/auth/login": {
+      post: {
+        tags: ["Auth"],
+        summary: "Log in as the admin",
+        requestBody: {
+          required: true,
+          content: { "application/json": { schema: { $ref: "#/components/schemas/LoginInput" } } },
+        },
+        responses: {
+          200: { description: "Logged in", content: jsonContent("AuthResponse") },
+          401: { description: "Invalid credentials" },
+        },
+      },
+    },
+    "/api/auth/logout": {
+      post: {
+        tags: ["Auth"],
+        summary: "Log out the current admin session",
+        responses: { 204: { description: "Logged out" } },
+      },
+    },
+    "/api/auth/me": {
+      get: {
+        tags: ["Auth"],
+        summary: "Get the currently logged-in admin",
+        responses: {
+          200: { description: "Logged in", content: jsonContent("AuthResponse") },
+          401: { description: "Not logged in" },
+        },
+      },
+    },
     ...crudPaths({
       path: "/api/books",
       id: "isbn",
@@ -218,6 +250,20 @@ export const openApiSpec = {
   },
   components: {
     schemas: {
+      LoginInput: {
+        type: "object",
+        required: ["email", "password"],
+        properties: {
+          email: { type: "string", format: "email" },
+          password: { type: "string" },
+        },
+      },
+      AuthResponse: {
+        type: "object",
+        properties: {
+          email: { type: "string", format: "email" },
+        },
+      },
       BookInput: {
         type: "object",
         required: ["isbn", "title", "author", "publisher", "category"],

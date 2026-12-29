@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Button } from "primereact/button";
+import { useAuth } from "./lib/useAuth.js";
 import { useLibrary } from "./lib/useLibrary.js";
+import { LoginPage } from "./features/auth/LoginPage.jsx";
 import { BooksPage } from "./features/books/BooksPage.jsx";
 import { MembersPage } from "./features/members/MembersPage.jsx";
 import { DeskPage } from "./features/desk/DeskPage.jsx";
@@ -12,6 +14,15 @@ const TABS = [
 ];
 
 export function App() {
+  const auth = useAuth();
+
+  if (auth.checking) return null;
+  if (!auth.admin) return <LoginPage auth={auth} />;
+
+  return <Library auth={auth} />;
+}
+
+function Library({ auth }) {
   const [view, setView] = useState({ tab: "desk", selected: null });
   const library = useLibrary();
   const { Page } = TABS.find((tab) => tab.id === view.tab);
@@ -26,7 +37,12 @@ export function App() {
   return (
     <div className="shell">
       <header className="masthead">
-        <div className="brand"><span className="brand-mark"><i className="pi pi-book" aria-hidden="true" /></span><div><h1>הספרייה</h1><span>ניהול ספרייה</span></div></div>
+        <div className="brand-row">
+          <div className="brand"><span className="brand-mark"><i className="pi pi-book" aria-hidden="true" /></span><div><h1>הספרייה</h1><span>ניהול ספרייה</span></div></div>
+        </div>
+        <Button className="logout-button" onClick={auth.logout}>
+          <i className="pi pi-sign-out" aria-hidden="true" /> יציאה
+        </Button>
         <nav aria-label="ניווט ראשי">
           {TABS.map((tab) => (
             <Button
